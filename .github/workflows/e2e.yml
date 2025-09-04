@@ -1,0 +1,30 @@
+name: Dummy E2E Test
+
+on:
+  workflow_dispatch: # allows JFrog or manual trigger
+  push:
+    branches: [ main ] # optional: run on push to main too
+
+jobs:
+  e2e-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      - name: Install dependencies
+        run: |
+          echo "Installing dependencies..."
+          npm install
+
+      - name: Run dummy E2E tests
+        run: |
+          echo "Starting E2E tests..."
+          sleep 10
+          echo "✅ Dummy E2E tests passed!"
