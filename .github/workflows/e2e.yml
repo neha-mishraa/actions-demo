@@ -1,9 +1,9 @@
 name: Dummy E2E Test
 
 on:
-  workflow_dispatch: # allows JFrog or manual trigger
+  workflow_dispatch:
   push:
-    branches: [ main ] # optional: run on push to main too
+    branches: [ main ]
 
 jobs:
   e2e-tests:
